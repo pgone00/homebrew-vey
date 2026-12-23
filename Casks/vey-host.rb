@@ -11,10 +11,14 @@ cask "vey-host" do
   livecheck do
     url "https://withvey.com/updates/stable.json"
     strategy :json do |json|
-      host = json.dig("products", "mac-host") || json["mac-host"]
+      # The feed is a signed envelope: "payload" holds the Base64 policy JSON.
+      payload = json["payload"]
+      next if payload.blank?
+
+      host = JSON.parse(payload.unpack1("m")).dig("products", "mac-host")
       next if host.blank?
 
-      "#{host["version"]},#{host["build"]}" if host["version"] && host["build"]
+      "#{host["displayVersion"]},#{host["latestBuild"]}" if host["displayVersion"] && host["latestBuild"]
     end
   end
 
