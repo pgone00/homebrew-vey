@@ -1,8 +1,8 @@
 cask "vey-host" do
-  version "1.0.2,234"
-  sha256 "7dd41447b7ef345b5687f1726f3a2da5c1db753db6f6e01bb1d573d9fee9d0cf"
+  version "1.0.3,236"
+  sha256 "47cafcf7da6646f7bdb9e84268f650ffd676dbe351166f14b67c6e3cc338e2b5"
 
-  url "https://github.com/pgone00/vey-releases/releases/download/mac-host-v1.0.2/Vey-Host-#{version.csv.first}-#{version.csv.second}-macOS-arm64.zip",
+  url "https://github.com/pgone00/vey-releases/releases/download/mac-host-v1.0.3/Vey-Host-#{version.csv.first}-#{version.csv.second}-macOS-arm64.zip",
       verified: "github.com/pgone00/vey-releases/"
   name "Vey Host"
   desc "Free, direct remote desktop host for Apple Silicon Macs (for Vey)"
